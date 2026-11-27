@@ -1,0 +1,64 @@
+-- =====================================================
+-- Week 8 Assignment: MySQL Database Backup and Restore
+-- =====================================================
+-- NOTE: mysqldump is a command-line utility. Run these commands in your
+-- system terminal (not inside MySQL Workbench). They are written as
+-- comments so this file stays valid SQL.
+
+-- -----------------------------------------------------
+-- Question 1: Creating a Complete Database Backup
+-- -----------------------------------------------------
+-- Command:
+--
+--   mysqldump -u root -p sales > sales_backup.sql
+--
+-- Explanation:
+--   mysqldump : MySQL utility that exports a database as SQL statements.
+--   -u root   : connects as the MySQL user "root".
+--   -p        : prompts for the password (so it is not typed in the command).
+--   sales     : the database to back up.
+--   >         : redirects the output into a file.
+--   sales_backup.sql : the backup file. It contains the CREATE TABLE
+--               statements (structure) and INSERT statements (data), so
+--               the sales database can be fully rebuilt from it.
+--
+-- Why regular backups are important:
+--   Backups protect against data loss caused by hardware failure,
+--   accidental deletion, human error, software bugs, corruption or
+--   cyberattacks. A backup taken before a major change (such as a schema
+--   update) lets you roll back if something goes wrong. Regular backups
+--   also support disaster recovery and let the business keep running
+--   with minimal data loss.
+
+
+-- -----------------------------------------------------
+-- Question 2: Backing Up All Databases
+-- -----------------------------------------------------
+-- Command:
+--
+--   mysqldump -u root -p --all-databases > all_databases_backup.sql
+--
+-- Explanation:
+--   --all-databases : exports every database on the server (including
+--                     sales) into a single file.
+--   -u root, -p     : connect as root and prompt for the password.
+--   all_databases_backup.sql : the output file.
+--
+-- Why backing up all databases before a server migration is important:
+--   A migration can fail or lose data, so a complete backup gives a safe
+--   fallback to restore from. Backing up every database ensures nothing
+--   is left behind, because applications often depend on several
+--   databases. It also lets you rebuild the whole server on the new
+--   machine and verify that the data matches after the move.
+
+
+-- -----------------------------------------------------
+-- Question 3: Data-only backup of the sales database
+-- -----------------------------------------------------
+-- Command:
+--
+--   mysqldump -u root -p --no-create-info sales > sales_data_only.sql
+--
+-- Explanation:
+--   --no-create-info skips the CREATE TABLE statements, so the file
+--   contains only the INSERT statements (the data), not the structure.
